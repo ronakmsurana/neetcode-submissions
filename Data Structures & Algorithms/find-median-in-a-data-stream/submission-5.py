@@ -1,0 +1,26 @@
+import heapq
+class MedianFinder:
+
+    def __init__(self):
+        self.minn = 0
+        self.maxn = 0
+        self.minheap = []
+        self.maxheap = []
+
+    def addNum(self, num: int) -> None:
+        if self.minn == self.maxn:
+            heapq.heappush_max(self.maxheap,num)
+            num = heapq.heappop_max(self.maxheap)
+            heapq.heappush(self.minheap,num)
+            self.minn += 1
+        else:
+            heapq.heappush(self.minheap,num)
+            num = heapq.heappop(self.minheap)
+            heapq.heappush_max(self.maxheap,num)
+            self.maxn += 1
+    def findMedian(self) -> float:
+        if self.minn == self.maxn:
+            return (self.minheap[0] + self.maxheap[0])/2
+        return self.minheap[0]
+        
+        
